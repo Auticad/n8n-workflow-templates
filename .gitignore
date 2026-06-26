@@ -1,0 +1,44 @@
+# Variabili d'ambiente e chiavi API — MAI committare
+.env
+.env.local
+.env.*.local
+*.key
+secrets.json
+
+# Dipendenze Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-selfcheck.json
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Log e temp
+*.log
+tmp/
+temp/
+
+# Distribuzione / build
+dist/
+build/
+*.egg-info/

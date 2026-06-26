@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>n8n Workflow Templates — Automazioni AI</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --accent: #f97316;
+      --accent2: #6366f1;
+      --green: #10a37f;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --card-bg: #1c2128;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 0.15rem;
+    }
+
+    .badges {
+      margin-left: auto;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.2rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .badge.orange { border-color: var(--accent); color: var(--accent); }
+    .badge.purple { border-color: var(--accent2); color: var(--accent2); }
+    .badge.green  { border-color: var(--green); color: var(--green); }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover { opacity: 0.85; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    /* SECTION */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 2rem 1rem;
+    }
+
+    section h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* WORKFLOW GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.15s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      border-color: var(--accent2);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-icon {
+      font-size: 1.75rem;
+      flex-shrink: 0;
+    }
+
+    .card-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 0.1rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      flex-grow: 1;
+      margin-bottom: 1rem;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .card-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .card-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+
+    .card-links a:hover { opacity: 0.8; }
+    .link-json { background: var(--accent); color: #fff; }
+    .link-guide { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    /* ALERT */
+    .alert {
+      background: #2d1b0a;
+      border: 1px solid #7c3500;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+      color: #f97316;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .alert span { flex-shrink: 0; font-size: 1.1rem; }
+
+    /* CREDENTIALS TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td a {
+      color: var(--accent2);
+      text-decoration: none;
+    }
+
+    td a:hover { text-decoration: underline; }
+
+    /* HOW TO */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 0;
+    }
+
+    .step {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent2);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .step h5 { font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .step p { color: var(--muted); font-size: 0.82rem; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    footer a { color: var(--accent2); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⚡</div>
+  <div>
+    <h1>n8n Workflow Templates</h1>
+    <p>Automazioni AI pratiche — pronte all'uso</p>
+  </div>
+  <div class="badges">
+    <span class="badge orange">n8n</span>
+    <span class="badge green">OpenAI GPT-4.1</span>
+    <span class="badge purple">MIT License</span>
+  </div>
+</header>
+
+<div class="hero">
+  <h2>6 workflow n8n<br>pronti all'uso</h2>
+  <p>Raccolta di automazioni AI per casi d'uso reali: dai documenti al CV, da LinkedIn alle storie multimediali. Ogni workflow include guida didattica, diagramma del flusso e configurazione nodo per nodo.</p>
+  <div class="cta-group">
+    <a href="https://github.com/Auticad/n8n-workflow-templates" class="btn btn-primary">📦 GitHub Repository</a>
+    <a href="https://docs.n8n.io" class="btn btn-secondary" target="_blank">📖 Docs n8n</a>
+  </div>
+</div>
+
+<section>
+  <div class="alert">
+    <span>⚠️</span>
+    <div>
+      <strong>Prima di committare:</strong> non inserire mai chiavi API nei file JSON. Usa sempre le credenziali n8n o variabili d'ambiente. Copia <code>.env.example</code> → <code>.env</code> e compilalo con le tue chiavi. Il file <code>.env</code> è già nel <code>.gitignore</code>.
+    </div>
+  </div>
+</section>
+
+<section>
+  <h3>Workflow inclusi</h3>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">📄</span>
+        <div>
+          <div class="card-num">#01</div>
+          <h4>Riepilogo Automatico Documenti</h4>
+        </div>
+      </div>
+      <p>Monitora una cartella Google Drive. Ogni nuovo PDF viene scaricato, analizzato con GPT-4.1-mini e salvato su Sheets con sommario, topic e keyword.</p>
+      <div class="card-tags">
+        <span class="tag">Google Drive</span>
+        <span class="tag">OpenAI</span>
+        <span class="tag">Google Sheets</span>
+      </div>
+      <div class="card-links">
+        <a href="riepilogo-automatico-documenti/Document_Summarizer.json" class="link-json">⬇ JSON</a>
+        <a href="riepilogo-automatico-documenti/guida.md" class="link-guide">📖 Guida</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🤖</span>
+        <div>
+          <div class="card-num">#02</div>
+          <h4>Panoramica Nodi AI n8n</h4>
+        </div>
+      </div>
+      <p>Bacheca didattica: dimostra tutti i principali nodi AI di n8n — Agent, LLM Chain, Extractor, Sentiment, Text Classifier, RAG e Output Parsers.</p>
+      <div class="card-tags">
+        <span class="tag">OpenAI</span>
+        <span class="tag">Supabase</span>
+        <span class="tag">Didattico</span>
+      </div>
+      <div class="card-links">
+        <a href="guida-nodi-ai-n8n/Panoramica_Nodi_AI.json" class="link-json">⬇ JSON</a>
+        <a href="guida-nodi-ai-n8n/guida.md" class="link-guide">📖 Guida</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">👔</span>
+        <div>
+          <div class="card-num">#03</div>
+          <h4>Valutatore CV — HR Expert</h4>
+        </div>
+      </div>
+      <p>Form di raccolta CV: estrae dati personali, qualifiche e skill, genera un sommario, confronta con il profilo cercato e assegna un punteggio 1-10.</p>
+      <div class="card-tags">
+        <span class="tag">OpenAI</span>
+        <span class="tag">Google Drive</span>
+        <span class="tag">Google Sheets</span>
+      </div>
+      <div class="card-links">
+        <a href="valutatore-cv-hr-expert/HR_Expert.json" class="link-json">⬇ JSON</a>
+        <a href="valutatore-cv-hr-expert/guida.md" class="link-guide">📖 Guida</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">💼</span>
+        <div>
+          <div class="card-num">#04</div>
+          <h4>Automazione Post LinkedIn</h4>
+        </div>
+      </div>
+      <p>Da un messaggio Telegram, ricerca trend con Tavily, genera testo del post + immagine AI e pubblica automaticamente su LinkedIn con un clic.</p>
+      <div class="card-tags">
+        <span class="tag">Telegram</span>
+        <span class="tag">OpenAI</span>
+        <span class="tag">Tavily</span>
+        <span class="tag">LinkedIn</span>
+      </div>
+      <div class="card-links">
+        <a href="automazione-post-linkedin/Linkedin_Automation.json" class="link-json">⬇ JSON</a>
+        <a href="automazione-post-linkedin/guida.md" class="link-guide">📖 Guida</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">💰</span>
+        <div>
+          <div class="card-num">#05</div>
+          <h4>Tracciatore Spese AI</h4>
+        </div>
+      </div>
+      <p>Chatbot conversazionale: descrivi una transazione in linguaggio naturale, l'AI estrae importo, data e tipo e la salva su Google Sheets in automatico.</p>
+      <div class="card-tags">
+        <span class="tag">OpenAI</span>
+        <span class="tag">Google Sheets</span>
+        <span class="tag">AI Agent</span>
+      </div>
+      <div class="card-links">
+        <a href="tracciatore-spese-ai/Finance_Tracker.json" class="link-json">⬇ JSON</a>
+        <a href="tracciatore-spese-ai/guida.md" class="link-guide">📖 Guida</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🎬</span>
+        <div>
+          <div class="card-num">#06</div>
+          <h4>Generatore Storie Multimediali</h4>
+        </div>
+      </div>
+      <p>Pipeline multimodale: testo → prompt anime-style → immagine (gpt-image-1) → video (Runway ML) → audio (ElevenLabs) → salvataggio su Google Drive.</p>
+      <div class="card-tags">
+        <span class="tag">OpenAI</span>
+        <span class="tag">Runway ML</span>
+        <span class="tag">ElevenLabs</span>
+        <span class="tag">Google Drive</span>
+      </div>
+      <div class="card-links">
+        <a href="generatore-storie-ai/AI_Story_Generator.json" class="link-json">⬇ JSON</a>
+        <a href="generatore-storie-ai/guida.md" class="link-guide">📖 Guida</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h3>Come iniziare</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h5>Importa il JSON</h5>
+      <p>In n8n → menu in alto → <em>Import from file</em> → seleziona il file <code>.json</code> della cartella.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h5>Configura le credenziali</h5>
+      <p>Aggiungi le API Key richieste in <em>Settings → Credentials</em>. Consulta la guida del workflow per i dettagli.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h5>Adatta il workflow</h5>
+      <p>Aggiorna gli ID di Drive/Sheets, i placeholder e le impostazioni opzionali nella guida <code>guida.md</code>.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h5>Attiva e testa</h5>
+      <p>Attiva il toggle in alto a destra in n8n. Esegui un test manuale prima di andare in produzione.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h3>Credenziali richieste</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Servizio</th>
+        <th>Workflow</th>
+        <th>Come ottenerla</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>OpenAI API</td><td>Tutti</td><td><a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com/api-keys</a></td></tr>
+      <tr><td>Google OAuth2</td><td>#01 #03 #04 #05 #06</td><td><a href="https://console.cloud.google.com" target="_blank">Google Cloud Console</a> → Credenziali → OAuth 2.0</td></tr>
+      <tr><td>Telegram Bot Token</td><td>#04</td><td><a href="https://t.me/BotFather" target="_blank">@BotFather</a> → /newbot</td></tr>
+      <tr><td>LinkedIn OAuth2</td><td>#04</td><td><a href="https://developer.linkedin.com" target="_blank">developer.linkedin.com</a> → scope w_member_social</td></tr>
+      <tr><td>Tavily Search</td><td>#04</td><td><a href="https://tavily.com" target="_blank">tavily.com</a> → API Keys</td></tr>
+      <tr><td>Supabase</td><td>#02 (opzionale)</td><td><a href="https://supabase.com" target="_blank">supabase.com</a> → Project Settings → API</td></tr>
+      <tr><td>Runway ML API</td><td>#06</td><td><a href="https://runwayml.com" target="_blank">runwayml.com</a> → Account → API Keys</td></tr>
+      <tr><td>ElevenLabs API</td><td>#06</td><td><a href="https://elevenlabs.io" target="_blank">elevenlabs.io</a> → Profile → API Key</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <p>
+    <strong>Pietro Cammise</strong> — AI/ML Engineer &nbsp;·&nbsp;
+    <a href="https://github.com/Auticad" target="_blank">github.com/Auticad</a> &nbsp;·&nbsp;
+    <a href="https://auticad.github.io/cv_cammise/" target="_blank">Portfolio</a>
+  </p>
+  <p style="margin-top: 0.5rem;">MIT License — libero di usare, modificare e distribuire con attribuzione.</p>
+</footer>
+
+</body>
+</html>
